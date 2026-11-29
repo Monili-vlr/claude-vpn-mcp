@@ -1,16 +1,24 @@
 # Claude VPN MCP
 
-> Write "activate my location in California": Claude opens a browser that goes online from there through Tor. Free, nothing else to install.
+> Write "activate my location in California": Claude opens a browser that goes online from there through Tor. It also finds why your Wi-Fi is slow or unsafe and fixes what it can without ever dropping the connection. Free.
 
 Made by Monili VLR (https://monili-vlr.github.io/). How to get it: A free local MCP connector for Claude Desktop, built on Tor. Ask for the connector through the Monili VLR contact form.
-Works in: Claude, Tor, Free. Example of what you write: "Activate my location in California."
+Works in: Claude, Tor, Windows, Free. Example of what you write: "Activate my location in California."
 
-## Tools the AI can call (5)
+## Tools the AI can call (10)
 - `vpn_activate`: Finds Tor exits in that place, builds the route, verifies the exit and makes it current.
 - `vpn_locations`: Places active now, the current one, and examples you can ask for.
 - `vpn_status`: Exit IP and its real city, region and country.
 - `vpn_deactivate`: Turns a place off: the browser first, then its Tor client.
 - `browser_open`: Opens a public page from the current place: final address, title and HTTP status.
+
+### Wi-Fi (Windows)
+
+- `wifi_diagnose`: Read-only Wi-Fi check: signal, band, link speed, crowded channels, delay, jitter and loss, DNS speed, programs using the connection, power saving, driver age; findings sorted by importance with advice.
+- `wifi_security_check`: Defensive read-only check of the Wi-Fi: open/WEP/WPA2/WPA3, evil twin, ARP spoofing of the router, DNS hijacking, suspicious login portals.
+- `wifi_speedtest`: Measures the download speed right now with the free Cloudflare test.
+- `wifi_fix`: Applies one safe live fix (faster DNS, Wi-Fi power saving off, TCP autotuning normal) after a preview and the user's yes; watches the link and undoes it by itself if anything gets worse. The connection never drops.
+- `wifi_undo`: Restores what wifi_fix changed: one fix or all of them.
 
 ## More
 

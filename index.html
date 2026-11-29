@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Claude VPN MCP · Write where you want to be, Claude does the rest</title>
-<meta name="description" content="Write to Claude: activate my location in California. Claude VPN MCP opens an isolated browser that goes online from there through Tor and verifies the exit. Free: no VPN, no account, no server.">
+<meta name="description" content="Write to Claude: activate my location in California. Claude VPN MCP opens an isolated browser that goes online from there through Tor and verifies the exit. Free: no VPN, no account, no server. It also finds why your Wi-Fi is slow or unsafe and fixes what can be fixed without dropping the connection.">
 <meta name="theme-color" content="#071014">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://monili-vlr.github.io/claude-vpn-mcp/">
@@ -20,8 +20,8 @@
 .mai-home i{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;background:linear-gradient(100deg,#5EEAD4,#A5B4FC 34%,#F0ABFC 66%,#FDBA74);flex:none}
 .mai-home i svg{width:12px;height:12px}</style>
 <link rel="stylesheet" href="https://monili-vlr.github.io/mobile.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://monili-vlr.github.io/#org", "name": "Monili VLR", "url": "https://monili-vlr.github.io/", "logo": "https://monili-vlr.github.io/favicon.svg", "founder": {"@type": "Person", "name": "Valerio Scorretti"}, "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "url": "https://monili-vlr.github.io/#contact"}}, {"@type": "SoftwareApplication", "name": "Claude VPN MCP", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, macOS, Linux (Claude Desktop)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Free MCP connector for Claude: an isolated browser that goes online from the place you choose, through Tor.", "author": {"@id": "https://monili-vlr.github.io/#org"}, "url": "https://monili-vlr.github.io/claude-vpn-mcp/", "publisher": {"@id": "https://monili-vlr.github.io/#org"}, "featureList": ["vpn_activate: Finds Tor exits in that place, builds the route, verifies the exit and makes it current.", "vpn_locations: Places active now, the current one, and examples you can ask for.", "vpn_status: Exit IP and its real city, region and country.", "vpn_deactivate: Turns a place off: the browser first, then its Tor client.", "browser_open: Opens a public page from the current place: final address, title and HTTP status."], "isAccessibleForFree": true}]}</script>
 <link rel="alternate" type="text/markdown" title="llms.txt" href="https://monili-vlr.github.io/claude-vpn-mcp/llms.txt">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://monili-vlr.github.io/#org", "name": "Monili VLR", "url": "https://monili-vlr.github.io/", "logo": "https://monili-vlr.github.io/favicon.svg", "founder": {"@type": "Person", "name": "Valerio Scorretti"}, "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "url": "https://monili-vlr.github.io/#contact"}}, {"@type": "SoftwareApplication", "name": "Claude VPN MCP", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows, macOS, Linux (Claude Desktop)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": "Free MCP connector for Claude: an isolated browser that goes online from the place you choose, through Tor.", "author": {"@id": "https://monili-vlr.github.io/#org"}, "url": "https://monili-vlr.github.io/claude-vpn-mcp/", "publisher": {"@id": "https://monili-vlr.github.io/#org"}, "featureList": ["vpn_activate: Finds Tor exits in that place, builds the route, verifies the exit and makes it current.", "vpn_locations: Places active now, the current one, and examples you can ask for.", "vpn_status: Exit IP and its real city, region and country.", "vpn_deactivate: Turns a place off: the browser first, then its Tor client.", "browser_open: Opens a public page from the current place: final address, title and HTTP status."], "isAccessibleForFree": true}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -35,6 +35,7 @@
       <li><a href="#what">What you write</a></li>
       <li><a href="#how">How it works</a></li>
       <li><a href="#tools">Tools</a></li>
+      <li><a href="#wifi">Wi-Fi</a></li>
       <li><a href="#why-tor">Why Tor</a></li>
       <li><a href="#setup">Setup</a></li>
       <li><a href="#specs">Specs</a></li>
@@ -144,6 +145,21 @@
   </div>
 </section>
 
+<section id="wifi">
+  <div class="wrap">
+    <div class="head"><div class="eyebrow">Wi-Fi · Windows</div><h2>Why is my Wi-Fi slow? Is it safe?</h2><p class="lead">Ask Claude in plain words. It reads the Wi-Fi of your PC, finds what slows it down or puts it at risk, and tells you what to do. The few safe fixes are applied only after your yes, and <b>the connection never drops, not even for an instant</b>.</p></div>
+    <div class="tools">
+      <div class="tool"><code>wifi_diagnose</code><p>Read-only check, about 10 seconds: signal, band, standard, link speed, crowded channels, delay, jitter and loss to the router and to the Internet, DNS speed, programs using the connection, power saving, driver age. Findings sorted by importance, each with advice.</p><span class="sig">"Why is my Wi-Fi slow?"</span></div>
+      <div class="tool"><code>wifi_security_check</code><p>Defensive and read-only: open, WEP, WPA2 or WPA3 network, fake copies of your network (evil twin), a router being impersonated (ARP spoofing), DNS that lies, suspicious login pages.</p><span class="sig">"Is someone spying on my Wi-Fi?"</span></div>
+      <div class="tool"><code>wifi_speedtest</code><p>Download speed right now, measured with Cloudflare's free test.</p><span class="sig">"How fast is my connection now?"</span></div>
+      <div class="tool"><code>wifi_fix</code><p>Shows a preview first: what changes, why the link stays up, how to undo it. Applies it only after your yes, watches the link every 0.2 seconds and undoes it by itself if anything gets worse.</p><span class="sig">"Yes, use the faster DNS"</span></div>
+      <div class="tool"><code>wifi_undo</code><p>Puts back what a fix changed, one fix or all of them, in one step.</p><span class="sig">"Put everything back as before"</span></div>
+      <div class="tool" style="border-style:dashed"><h3 style="font-size:17px">The only three live fixes</h3><p>A faster free DNS, Wi-Fi card power saving off, Windows network tuning back to normal. None of them restarts the Wi-Fi card. Everything else, like moving closer, switching band or changing the router channel, comes as clear advice for you to do when it suits you.</p></div>
+    </div>
+    <p class="note" style="margin-top:16px">It never restarts or disables the Wi-Fi card, never disconnects, never changes network, driver or router, never tests passwords and never scans other people's devices.</p>
+  </div>
+</section>
+
 <section id="safety">
   <div class="wrap">
     <div class="head"><div class="eyebrow">Safety</div><h2>What the connector already protects</h2></div>
@@ -198,6 +214,7 @@
       <div class="lim"><h3>Title and address only</h3><p><code>browser_open</code> does not return page contents or screenshots.</p></div>
       <div class="lim"><h3>Geolocation is a database</h3><p>The place check is as good as the geolocation services behind it.</p></div>
       <div class="lim"><h3>Up to three places</h3><p>One route and one browser per place, three places at a time.</p></div>
+      <div class="lim"><h3>Wi-Fi tools: Windows only</h3><p>The Wi-Fi check needs Windows 10 or 11. Router settings and driver updates are never changed for you: they would restart the Wi-Fi.</p></div>
       <div class="lim"><h3>Names and redirects</h3><p>Private destinations are blocked by IP address; host names that resolve to private addresses are left to Tor's own exit rules.</p></div>
     </div>
     <p class="note" style="margin-top:16px">Do not sign in to personal accounts or enter sensitive credentials in this browser.</p>
@@ -213,6 +230,7 @@
       <details><summary>Why does changing place take a few seconds?</summary><p>Because it builds a new private route through three Tor relays in different countries, agreeing a separate key with each one. Then the place stays ready until you turn it off.</p></details>
       <details><summary>Which traffic goes through Tor?</summary><p>Only the traffic of the browser opened for that place. Everything else, Claude included, keeps its usual connection.</p></details>
       <details><summary>Which places can I ask for?</summary><p>Any place with Tor exits: many countries and US states, and some cities. Every place is verified by geolocating the exit.</p></details>
+      <details><summary>Can the Wi-Fi check cut my connection?</summary><p>No. It reads first and changes nothing. The three fixes it can apply do not restart the Wi-Fi card, need your yes, are watched while they run and are undone by themselves if anything gets worse. Undo is always one sentence away.</p></details>
       <details><summary>Is this made by Anthropic or the Tor Project?</summary><p>No. Claude VPN MCP is an independent project by Monili VLR. It uses Tor and connects to Claude as an MCP connector.</p></details>
     </div>
   </div>
@@ -235,7 +253,7 @@
   <div class="wrap">
     <div class="cols">
       <div><b style="color:var(--paper)">Claude VPN MCP</b><p>An isolated browser for Claude, online from the place you choose, for free, through Tor. A <a href="https://monili-vlr.github.io/">Monili VLR</a> product.</p></div>
-      <div><h4>Product</h4><ul><li><a href="#video">Video</a></li><li><a href="#tools">Tools</a></li><li><a href="#setup">Setup</a></li><li><a href="#specs">Specs</a></li><li><a href="#limits">Limits</a></li></ul></div>
+      <div><h4>Product</h4><ul><li><a href="#video">Video</a></li><li><a href="#tools">Tools</a></li><li><a href="#wifi">Wi-Fi</a></li><li><a href="#setup">Setup</a></li><li><a href="#specs">Specs</a></li><li><a href="#limits">Limits</a></li></ul></div>
       <div><h4>Legal</h4><ul><li><a href="privacy.html">Privacy</a></li><li><a href="legal.html">Licence and credits</a></li><li><a href="https://monili-vlr.github.io/#contact" data-mai-contact="Claude VPN MCP">Contact</a></li><li><a href="https://monili-vlr.github.io/">All Monili VLR products</a></li></ul></div>
     </div>
     <div class="base"><span>© 2026 Monili VLR. All rights reserved.</span><span>Claude is a trademark of Anthropic. Tor is a trademark of The Tor Project, Inc. This is an independent project.</span></div>
